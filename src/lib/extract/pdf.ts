@@ -34,6 +34,13 @@ interface Item {
 
 export async function extractPdf(data: Uint8Array): Promise<PdfExtraction> {
   const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
+  // On the server pdf.js runs its worker in the same process ("fake worker"). Loading the worker
+  // module here, with a static import path, makes bundlers and file tracing include it and lets
+  // pdf.js find it through globalThis.pdfjsWorker instead of a runtime file lookup.
+  const g = globalThis as { pdfjsWorker?: unknown };
+  if (!g.pdfjsWorker) {
+    g.pdfjsWorker = await import("pdfjs-dist/legacy/build/pdf.worker.mjs");
+  }
   const task = pdfjs.getDocument({
     // pdf.js may detach the buffer it is given, so pass a copy.
     data: data.slice(),
