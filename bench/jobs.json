@@ -1,0 +1,202 @@
+[
+  {
+    "id": "standard-headings",
+    "text": "About us\nWe build payroll software for small businesses.\n\nWhat you'll do\n- Own features end to end across our React app and Node.js API\n- Work closely with design and product\n\nRequirements\n- 3+ years of professional experience as a software engineer\n- Strong experience with React and TypeScript\n- Experience with Node.js and PostgreSQL\n- Good communication skills in English\n\nNice to have\n- Experience with AWS\n- Familiarity with GraphQL\n\nBenefits\n- Hybrid work, 3 days in the office\n- Training budget",
+    "gold": [
+      {
+        "text": "3+ years of professional experience as a software engineer",
+        "priority": "required"
+      },
+      {
+        "text": "Strong experience with React and TypeScript",
+        "priority": "required"
+      },
+      {
+        "text": "Experience with Node.js and PostgreSQL",
+        "priority": "required"
+      },
+      {
+        "text": "Good communication skills in English",
+        "priority": "required"
+      },
+      {
+        "text": "Experience with AWS",
+        "priority": "preferred"
+      },
+      {
+        "text": "Familiarity with GraphQL",
+        "priority": "preferred"
+      }
+    ]
+  },
+  {
+    "id": "inline-advantage",
+    "text": "Junior Full Stack Developer\n\nThe role:\nYou will join a team of six building internal tools.\n\nRequirements:\n• B.Sc. in Computer Science or Software Engineering\n• Knowledge of JavaScript and React\n• Experience with REST APIs\n• Experience with Docker - an advantage\n• Python - advantage\n\nWhy join us:\n• Mentorship from senior engineers",
+    "gold": [
+      {
+        "text": "B.Sc. in Computer Science or Software Engineering",
+        "priority": "required"
+      },
+      {
+        "text": "Knowledge of JavaScript and React",
+        "priority": "required"
+      },
+      {
+        "text": "Experience with REST APIs",
+        "priority": "required"
+      },
+      {
+        "text": "Experience with Docker - an advantage",
+        "priority": "preferred"
+      },
+      {
+        "text": "Python - advantage",
+        "priority": "preferred"
+      }
+    ]
+  },
+  {
+    "id": "qualifications-preferred",
+    "text": "Backend Engineer\n\nResponsibilities\n* Design and maintain microservices\n* Participate in code reviews\n\nMinimum Qualifications\n* 4+ years building backend services in Python or Go\n* Experience with Kafka or RabbitMQ\n* Experience with Kubernetes\n\nPreferred Qualifications\n* Experience with Terraform\n* Familiarity with observability tools such as Prometheus\n\nEqual opportunity employer.",
+    "gold": [
+      {
+        "text": "4+ years building backend services in Python or Go",
+        "priority": "required"
+      },
+      {
+        "text": "Experience with Kafka or RabbitMQ",
+        "priority": "required"
+      },
+      {
+        "text": "Experience with Kubernetes",
+        "priority": "required"
+      },
+      {
+        "text": "Experience with Terraform",
+        "priority": "preferred"
+      },
+      {
+        "text": "Familiarity with observability tools such as Prometheus",
+        "priority": "preferred"
+      }
+    ]
+  },
+  {
+    "id": "you-have-bonus",
+    "text": "Frontend Engineer\n\nYou have\n- 2+ years of experience with React\n- A strong eye for accessibility and performance\n- Experience writing end-to-end tests with Playwright or Cypress\n\nBonus points\n- Next.js experience\n- You have contributed to a design system\n\nWhat we offer\n- Remote first",
+    "gold": [
+      {
+        "text": "2+ years of experience with React",
+        "priority": "required"
+      },
+      {
+        "text": "A strong eye for accessibility and performance",
+        "priority": "required"
+      },
+      {
+        "text": "Experience writing end-to-end tests with Playwright or Cypress",
+        "priority": "required"
+      },
+      {
+        "text": "Next.js experience",
+        "priority": "preferred"
+      },
+      {
+        "text": "You have contributed to a design system",
+        "priority": "preferred"
+      }
+    ]
+  },
+  {
+    "id": "no-headings",
+    "text": "We are hiring a Data Analyst to join our growth team.\n- At least 2 years of experience in a data analyst role\n- Advanced SQL skills\n- Experience with Python and Pandas\n- Experience with Tableau or Power BI is a plus\nYou will report to the Head of Data.",
+    "gold": [
+      {
+        "text": "At least 2 years of experience in a data analyst role",
+        "priority": "required"
+      },
+      {
+        "text": "Advanced SQL skills",
+        "priority": "required"
+      },
+      {
+        "text": "Experience with Python and Pandas",
+        "priority": "required"
+      },
+      {
+        "text": "Experience with Tableau or Power BI is a plus",
+        "priority": "preferred"
+      }
+    ]
+  },
+  {
+    "id": "must-in-preferred-list",
+    "text": "DevOps Engineer\n\nWhat we're looking for\n- Hands-on experience with AWS or GCP\n- Experience with CI/CD pipelines (GitHub Actions, Jenkins)\n- Must have Linux administration experience\n\nNice-to-have\n- Kubernetes certification\n- Experience with Grafana dashboards\n\nAbout the team\nWe run 200 services.",
+    "gold": [
+      {
+        "text": "Hands-on experience with AWS or GCP",
+        "priority": "required"
+      },
+      {
+        "text": "Experience with CI/CD pipelines (GitHub Actions, Jenkins)",
+        "priority": "required"
+      },
+      {
+        "text": "Must have Linux administration experience",
+        "priority": "required"
+      },
+      {
+        "text": "Kubernetes certification",
+        "priority": "preferred"
+      },
+      {
+        "text": "Experience with Grafana dashboards",
+        "priority": "preferred"
+      }
+    ]
+  },
+  {
+    "id": "mobile-skills-experience",
+    "text": "Mobile Developer\n\nAbout the role\nBuild our patient app.\n\nSkills & Experience\n- 3 years of mobile development experience\n- React Native and TypeScript\n- Experience publishing apps to the App Store and Google Play\n- Swift or Kotlin is a big plus\n\nPerks\n- Free lunch",
+    "gold": [
+      {
+        "text": "3 years of mobile development experience",
+        "priority": "required"
+      },
+      {
+        "text": "React Native and TypeScript",
+        "priority": "required"
+      },
+      {
+        "text": "Experience publishing apps to the App Store and Google Play",
+        "priority": "required"
+      },
+      {
+        "text": "Swift or Kotlin is a big plus",
+        "priority": "preferred"
+      }
+    ]
+  },
+  {
+    "id": "about-you-preferred-cues",
+    "text": "Full-Stack Engineer (TypeScript)\n\nAbout you\n- You have shipped production code with TypeScript on both front end and back end\n- You are comfortable with SQL databases, ideally PostgreSQL\n- You care about testing and have written unit tests with Jest or Vitest\n- Experience with Docker is preferred\n\nHow to apply\nSend your CV to jobs@example.com",
+    "gold": [
+      {
+        "text": "You have shipped production code with TypeScript on both front end and back end",
+        "priority": "required"
+      },
+      {
+        "text": "You are comfortable with SQL databases, ideally PostgreSQL",
+        "priority": "required"
+      },
+      {
+        "text": "You care about testing and have written unit tests with Jest or Vitest",
+        "priority": "required"
+      },
+      {
+        "text": "Experience with Docker is preferred",
+        "priority": "preferred"
+      }
+    ]
+  }
+]

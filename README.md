@@ -1,0 +1,82 @@
+# CV Evidence Checker
+
+See what software reads from your CV, and which job requirements your CV actually proves.
+
+Most "ATS checkers" give you a single score and imply it predicts what Workday or Greenhouse will do. No public evidence supports that, so this tool does not give one. It checks the three things that can be checked:
+
+1. **Can software read your CV?** It shows the exact text and fields a parser extracts and flags known problems: image-only PDFs, unreadable fonts, missing contact details, non-standard headings, dates it cannot read.
+2. **Which requirements does your CV prove?** Paste a job post. Each requirement is labeled required or nice-to-have (with the reason), then matched to the exact CV line that supports it.
+3. **Is a skill only listed, or shown?** "React" in a skills list is weaker than a bullet showing where you used React. The report tells you which is which, and when the post spells a skill differently from your CV ("Node.js" vs "NodeJS").
+
+![Report screenshot](docs/screenshot.png)
+
+## What it does not do
+
+It cannot see an employer's screening questions, settings or recruiter decisions, and it does not predict interviews. Real ATS ranking features are optional, configured per employer, and their formulas are not public. [docs/METHODOLOGY.md](docs/METHODOLOGY.md) explains what is publicly documented about Workday, Greenhouse, Lever, Taleo and open-source parsers, and which methods this project uses.
+
+## Results on the benchmark
+
+Measured with `npm run bench` on 48 generated CVs with known content (6 people x 8 file variants), 8 hand-labeled job posts and planted skill gaps. Full results: [bench/RESULTS.md](bench/RESULTS.md).
+
+| Check | Result |
+| --- | --- |
+| Contact fields extracted exactly (text files) | 100% |
+| Standard sections recognized | 100% with standard headings, **0%** with creative headings like "Where I've Worked" |
+| Bullet lines extracted as one whole line | 94.6% (lowest: two-column sidebar layout, 87.5%) |
+| Experience months calculated exactly | 100% with standard headings |
+| Image-only PDFs flagged as unreadable | 6/6 |
+| Job requirements found / labeled correctly | 38/38 found, 37/38 required-vs-preferred correct |
+| Evidence matching with planted gaps | 30/30 used skills shown, 24/24 absent skills not found |
+| Same result after changing the candidate's name | 24/24 |
+
+These numbers are optimistic: the CVs are synthetic and cleaner than real ones, and the job posts were labeled by the same person who wrote the rules. They measure this tool's parser, not any vendor's.
+
+## How it works
+
+```
+CV (PDF/DOCX) -> text extraction (pdf.js, mammoth) -> lines and sections -> contact, dates, skills
+Job post      -> requirement lines -> required or nice-to-have -> skills and years
+                                         \-> evidence matching per requirement -> report
+```
+
+- Deterministic rules do almost everything, so every result can be explained and tested.
+- An optional LLM step (any OpenAI-compatible API) helps only with requirements the rules cannot decide. Its answer is kept only if the CV line it quotes exists word for word in your CV.
+- Nothing is stored. The file is processed in memory for one request.
+
+## Run it
+
+```bash
+npm install
+npm run dev          # http://localhost:3000
+npm test             # unit tests (Vitest)
+npm run bench        # benchmark on the committed synthetic files
+```
+
+Optional LLM step: copy `.env.example` to `.env.local` and set `LLM_API_KEY` (plus `LLM_BASE_URL` and `LLM_MODEL` for non-OpenAI providers).
+
+Regenerating the benchmark files (`npm run bench:generate`) needs Google Chrome and LibreOffice installed.
+
+## Project structure
+
+```
+src/lib/extract/   PDF and DOCX text extraction
+src/lib/cv.ts      sections, contact details, date ranges, experience months
+src/lib/jobPost.ts requirement extraction and required vs nice-to-have
+src/lib/skills.ts  skill dictionary with aliases
+src/lib/match.ts   evidence matching per requirement
+src/lib/llm.ts     optional, grounded LLM step
+src/lib/risks.ts   readability checks
+bench/             synthetic CV generator, labeled job posts, benchmark runner
+tests/             unit and integration tests
+```
+
+## Limitations
+
+- English only.
+- The skill dictionary covers software, data and DevOps roles (86 skills). Other fields need their own list.
+- Two-column layouts sometimes split or merge lines; check the extracted text view.
+- Years of experience are total years from your Experience dates, not years per skill.
+
+## License
+
+MIT

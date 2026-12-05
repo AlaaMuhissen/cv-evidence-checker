@@ -1,0 +1,22 @@
+Dana Levi
+Full-Stack Developer
+dana.levi@example.com | +972 50 123 4567 | linkedin.com/in/danalevi | github.com/danalevi
+
+SUMMARY
+Full-stack developer building React and Node.js products for small businesses.
+
+EXPERIENCE
+Freelance Full-Stack Developer | Self-employed | Jan 2023 - Present
+- Built a Hebrew RTL progressive web app in React and TypeScript for a surveying company
+- Designed REST APIs with Node.js and Express backed by PostgreSQL
+- Set up GitHub Actions to run tests and deploy to Vercel
+
+Junior Web Developer | Example Ltd | 06/2021 - 12/2022
+- Developed internal dashboards with React and Redux
+- Wrote unit tests with Jest for shared UI components
+
+EDUCATION
+B.Sc. Software Engineering, Example College of Engineering, 2019 - 2024
+
+SKILLS
+JavaScript, TypeScript, React, NodeJS, Express, PostgreSQL, MongoDB, Docker, Git, Tailwind CSS

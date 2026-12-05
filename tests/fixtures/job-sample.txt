@@ -1,0 +1,21 @@
+About us
+We are a fast-growing SaaS company.
+
+What you'll do
+- Build features across our React front end and Node.js services
+
+Requirements
+- 3+ years of experience as a full-stack developer
+- Strong experience with React and TypeScript
+- Experience with Node.js and PostgreSQL
+- Experience deploying with Docker
+- Excellent communication skills in English
+- B.Sc. in Computer Science or equivalent
+
+Nice to have
+- Experience with AWS or GCP
+- Familiarity with GraphQL
+- Experience with Next.js is a plus
+
+Benefits
+- Hybrid work

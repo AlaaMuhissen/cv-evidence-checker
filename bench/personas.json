@@ -1,0 +1,194 @@
+[
+  {
+    "id": "frontend",
+    "name": "Noa Harel",
+    "label": "Frontend Developer",
+    "email": "noa.harel@example.com",
+    "phone": "+972 52 555 0101",
+    "linkedin": "linkedin.com/in/noaharel",
+    "github": "github.com/noaharel",
+    "summary": "Frontend developer focused on accessible React interfaces and design systems.",
+    "work": [
+      {
+        "position": "Frontend Developer",
+        "company": "Brightline Apps",
+        "dates": "Mar 2022 - Present",
+        "highlights": [
+          "Built a component library in React and TypeScript used by four product teams",
+          "Improved Core Web Vitals on the checkout page by lazy loading images and splitting bundles with Vite",
+          "Wrote end-to-end tests with Playwright for the signup and payment flows"
+        ]
+      },
+      {
+        "position": "Junior Web Developer",
+        "company": "Studio Kalo",
+        "dates": "Aug 2020 - Feb 2022",
+        "highlights": [
+          "Developed marketing sites with Next.js and Tailwind CSS",
+          "Fixed WCAG contrast and keyboard navigation issues across client sites"
+        ]
+      }
+    ],
+    "education": [{ "degree": "B.Sc. Computer Science", "institution": "Open University", "dates": "2016 - 2020" }],
+    "projects": [],
+    "skills": ["JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS", "Redux", "Vite", "Playwright", "Figma", "Git"]
+  },
+  {
+    "id": "backend",
+    "name": "Omar Saleh",
+    "label": "Backend Engineer",
+    "email": "omar.saleh@example.com",
+    "phone": "+972 54 555 0202",
+    "linkedin": "linkedin.com/in/omarsaleh",
+    "github": "github.com/omarsaleh",
+    "summary": "Backend engineer who designs reliable APIs and data pipelines.",
+    "work": [
+      {
+        "position": "Backend Engineer",
+        "company": "Ledgerly",
+        "dates": "01/2021 - Present",
+        "highlights": [
+          "Designed REST APIs in Node.js and NestJS serving two million requests a day",
+          "Moved batch jobs to Kafka consumers and cut processing delay from hours to minutes",
+          "Ran services in Docker on Kubernetes with Terraform managed infrastructure on AWS"
+        ]
+      },
+      {
+        "position": "Software Developer",
+        "company": "DataNest",
+        "dates": "06/2018 - 12/2020",
+        "highlights": [
+          "Maintained Django services backed by PostgreSQL and Redis",
+          "Added unit tests with pytest and raised coverage from 40% to 80%"
+        ]
+      }
+    ],
+    "education": [{ "degree": "B.Sc. Software Engineering", "institution": "Technion", "dates": "2014 - 2018" }],
+    "projects": [],
+    "skills": ["Node.js", "NestJS", "Python", "Django", "PostgreSQL", "Redis", "Kafka", "Docker", "Kubernetes", "AWS", "Terraform"]
+  },
+  {
+    "id": "newgrad",
+    "name": "Rana Haddad",
+    "label": "Junior Full-Stack Developer",
+    "email": "rana.haddad@example.com",
+    "phone": "052-555-0303",
+    "linkedin": "linkedin.com/in/ranahaddad",
+    "github": "github.com/ranahaddad",
+    "summary": "Software engineering graduate building full-stack web apps.",
+    "work": [
+      {
+        "position": "Teaching Assistant",
+        "company": "Example College",
+        "dates": "Oct 2022 - Jun 2024",
+        "highlights": ["Taught weekly Java and data structures labs to groups of 30 students"]
+      }
+    ],
+    "education": [{ "degree": "B.Sc. Software Engineering", "institution": "Example College", "dates": "2020 - 2024" }],
+    "projects": [
+      {
+        "name": "StudySync",
+        "highlights": [
+          "Built a study planner with React, Express and MongoDB, deployed on Vercel",
+          "Added JWT authentication and role-based access for teachers and students"
+        ]
+      },
+      {
+        "name": "Budget Bot",
+        "highlights": ["Wrote a Python bot that categorizes bank exports with Pandas and sends weekly summaries"]
+      }
+    ],
+    "skills": ["Java", "JavaScript", "React", "Express", "MongoDB", "Python", "Pandas", "Git"]
+  },
+  {
+    "id": "devops",
+    "name": "Yael Ben David",
+    "label": "DevOps Engineer",
+    "email": "yael.bd@example.com",
+    "phone": "+972 53 555 0404",
+    "linkedin": "linkedin.com/in/yaelbd",
+    "github": "github.com/yaelbd",
+    "summary": "DevOps engineer automating cloud infrastructure and delivery pipelines.",
+    "work": [
+      {
+        "position": "DevOps Engineer",
+        "company": "Cloudrift",
+        "dates": "2021 - Present",
+        "highlights": [
+          "Migrated 40 services to Kubernetes on GCP with Helm charts and Terraform",
+          "Built GitHub Actions pipelines that cut release time from a day to twenty minutes",
+          "Set up monitoring with Prometheus and Grafana and an on-call alert policy"
+        ]
+      },
+      {
+        "position": "System Administrator",
+        "company": "NetCore",
+        "dates": "2017 - 2021",
+        "highlights": ["Administered Linux servers and automated backups with Bash scripts"]
+      }
+    ],
+    "education": [{ "degree": "Practical Engineering Diploma, Computer Systems", "institution": "Example Technical College", "dates": "2015 - 2017" }],
+    "projects": [],
+    "skills": ["Kubernetes", "Docker", "Terraform", "GCP", "AWS", "Linux", "Bash", "Prometheus", "Grafana", "GitHub Actions"]
+  },
+  {
+    "id": "data",
+    "name": "Daniel Mizrahi",
+    "label": "Data Analyst",
+    "email": "daniel.mizrahi@example.com",
+    "phone": "+972 50 555 0505",
+    "linkedin": "linkedin.com/in/danielmizrahi",
+    "github": "github.com/danielmizrahi",
+    "summary": "Data analyst turning product data into decisions.",
+    "work": [
+      {
+        "position": "Data Analyst",
+        "company": "ShopWave",
+        "dates": "September 2022 - Present",
+        "highlights": [
+          "Built SQL models in PostgreSQL that feed weekly revenue dashboards in Tableau",
+          "Automated cohort analysis in Python with Pandas, saving the team six hours a week"
+        ]
+      },
+      {
+        "position": "Business Intelligence Intern",
+        "company": "FinPoint",
+        "dates": "February 2022 - August 2022",
+        "highlights": ["Cleaned and documented sales data and presented findings to managers in Power BI"]
+      }
+    ],
+    "education": [{ "degree": "B.A. Economics and Statistics", "institution": "Example University", "dates": "2018 - 2021" }],
+    "projects": [],
+    "skills": ["SQL", "PostgreSQL", "Python", "Pandas", "Tableau", "Power BI", "Excel"]
+  },
+  {
+    "id": "mobile",
+    "name": "Lior Katz",
+    "label": "Mobile Developer",
+    "email": "lior.katz@example.com",
+    "phone": "+972 58 555 0606",
+    "linkedin": "linkedin.com/in/liorkatz",
+    "github": "github.com/liorkatz",
+    "summary": "Mobile developer shipping cross-platform apps.",
+    "work": [
+      {
+        "position": "Mobile Developer",
+        "company": "Pocket Health",
+        "dates": "May 2023 - Present",
+        "highlights": [
+          "Shipped a React Native app with offline sync to 50,000 users on iOS and Android",
+          "Integrated Firebase authentication and push notifications"
+        ]
+      },
+      {
+        "position": "iOS Developer",
+        "company": "Appwise",
+        "dates": "Jan 2021 - Apr 2023",
+        "highlights": ["Built native iOS features in Swift and wrote unit tests with XCTest"]
+      }
+    ],
+    "education": [{ "degree": "B.Sc. Computer Science", "institution": "Example University", "dates": "2017 - 2020" }],
+    "projects": [],
+    "skills": ["React Native", "TypeScript", "Swift", "Firebase", "Git", "Jira"]
+  }
+]
