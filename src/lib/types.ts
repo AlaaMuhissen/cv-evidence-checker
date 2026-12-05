@@ -88,8 +88,28 @@ export interface Coverage {
   preferred: { total: number; withEvidence: number };
 }
 
+export interface QualityCheck {
+  id: string;
+  status: "pass" | "improve" | "note";
+  title: string;
+  detail: string;
+  /** CV lines the check is about, quoted verbatim */
+  examples: { lineIndex: number; text: string }[];
+}
+
+export interface QualityReport {
+  bullets: number;
+  bulletsWithNumbers: number;
+  skillsTotal: number;
+  skillsShown: number;
+  /** Skills that appear only in a skills list or summary, never in Experience or Projects */
+  listedOnlySkills: string[];
+  checks: QualityCheck[];
+}
+
 export interface Report {
   cv: ParsedCv;
+  quality: QualityReport;
   requirements: Requirement[];
   evidence: Evidence[];
   coverage: Coverage;

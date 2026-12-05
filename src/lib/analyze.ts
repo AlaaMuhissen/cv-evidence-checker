@@ -3,6 +3,7 @@ import { parseCv } from "./cv";
 import { parseJobPost } from "./jobPost";
 import { matchRequirement } from "./match";
 import { findRisks } from "./risks";
+import { checkQuality } from "./quality";
 import { findSkills } from "./skills";
 import { refineWithLlm, type LlmConfig } from "./llm";
 import type { Extraction } from "./extract";
@@ -49,6 +50,7 @@ export async function analyze(
 
   return {
     cv,
+    quality: checkQuality(cv),
     requirements,
     evidence,
     coverage: coverage(requirements, evidence),

@@ -2,11 +2,17 @@
 
 See what software reads from your CV, and which job requirements your CV actually proves.
 
-Most "ATS checkers" give you a single score and imply it predicts what Workday or Greenhouse will do. No public evidence supports that, so this tool does not give one. It checks the three things that can be checked:
+Most "ATS checkers" give you a single score and imply it predicts what Workday or Greenhouse will do. No public evidence supports that, so this tool does not give one. It checks what can be checked.
+
+**With just your CV:**
 
 1. **Can software read your CV?** It shows the exact text and fields a parser extracts and flags known problems: image-only PDFs, unreadable fonts, missing contact details, non-standard headings, dates it cannot read.
-2. **Which requirements does your CV prove?** Paste a job post. Each requirement is labeled required or nice-to-have (with the reason), then matched to the exact CV line that supports it.
-3. **Is a skill only listed, or shown?** "React" in a skills list is weaker than a bullet showing where you used React. The report tells you which is which, and when the post spells a skill differently from your CV ("Node.js" vs "NodeJS").
+2. **CV checks.** Skills you list but never show in Experience or Projects, bullets without numbers, bullets that start with "Responsible for", repeated opening verbs, very long bullets, "I" and "my", generic phrases like "team player", and missing LinkedIn or GitHub links. Every check quotes the lines it is about.
+
+**Add a job post to also see:**
+
+3. **Which requirements your CV proves.** Each requirement is labeled required or nice-to-have (with the reason), then matched to the exact CV line that supports it. "React" in a skills list counts as weaker than a bullet showing where you used React.
+4. **Spelling differences.** When the post spells a skill differently from your CV ("Node.js" vs "NodeJS"), you are warned, because recruiter keyword search can be exact-match.
 
 ![Report screenshot](docs/screenshot.png)
 
@@ -66,6 +72,7 @@ src/lib/skills.ts  skill dictionary with aliases
 src/lib/match.ts   evidence matching per requirement
 src/lib/llm.ts     optional, grounded LLM step
 src/lib/risks.ts   readability checks
+src/lib/quality.ts CV checks that need no job post
 bench/             synthetic CV generator, labeled job posts, benchmark runner
 tests/             unit and integration tests
 ```

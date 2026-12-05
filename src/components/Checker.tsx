@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import type { Evidence, EvidenceStatus, Report, Requirement, Risk } from "@/lib/types";
+import type { Evidence, EvidenceStatus, QualityCheck, QualityReport, Report, Requirement, Risk } from "@/lib/types";
 
 const SAMPLE_JOB = `Requirements
 - 3+ years of experience as a full-stack developer
@@ -22,6 +22,12 @@ const STATUS: Record<EvidenceStatus, { label: string; className: string }> = {
   partial: { label: "Partly shown", className: "bg-amber-100 text-amber-900 ring-amber-300" },
   missing: { label: "Not found", className: "bg-rose-100 text-rose-900 ring-rose-300" },
   check: { label: "Check yourself", className: "bg-stone-200 text-stone-800 ring-stone-300" },
+};
+
+const CHECK_STATUS: Record<QualityCheck["status"], { label: string; className: string }> = {
+  pass: { label: "Good", className: "bg-emerald-100 text-emerald-900 ring-emerald-300" },
+  improve: { label: "Improve", className: "bg-amber-100 text-amber-900 ring-amber-300" },
+  note: { label: "Note", className: "bg-stone-200 text-stone-800 ring-stone-300" },
 };
 
 const SEVERITY: Record<Risk["severity"], { label: string; className: string }> = {
@@ -143,13 +149,13 @@ export default function Checker() {
 
         <div className="flex flex-col">
           <label htmlFor="job" className="mb-2 block text-sm font-semibold">
-            2. The job post (optional, but this is where the value is)
+            2. The job post (optional)
           </label>
           <textarea
             id="job"
             value={job}
             onChange={(e) => setJob(e.target.value)}
-            placeholder="Paste the full job post, including the requirements and nice-to-have sections."
+            placeholder="Leave empty to check your CV on its own, or paste a full job post to see which requirements your CV proves."
             className="h-56 w-full resize-none rounded-xl border border-stone-300 p-3 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
           />
           <button type="button" onClick={() => setJob(SAMPLE_JOB)} className="mt-3 self-start text-sm font-medium text-teal-700 hover:underline">
@@ -194,16 +200,27 @@ function Results({ data }: { data: ApiResult }) {
   return (
     <div id="results" className="mt-10 space-y-8">
       <div className="grid gap-4 sm:grid-cols-3">
-        <Stat
-          label="Required items your CV shows"
-          value={hasJob ? `${report.coverage.required.withEvidence} / ${report.coverage.required.total}` : "No job post"}
-        />
-        <Stat
-          label="Nice-to-have items your CV shows"
-          value={hasJob ? `${report.coverage.preferred.withEvidence} / ${report.coverage.preferred.total}` : "No job post"}
-        />
+        {hasJob ? (
+          <>
+            <Stat label="Required items your CV shows" value={`${report.coverage.required.withEvidence} / ${report.coverage.required.total}`} />
+            <Stat label="Nice-to-have items your CV shows" value={`${report.coverage.preferred.withEvidence} / ${report.coverage.preferred.total}`} />
+          </>
+        ) : (
+          <>
+            <Stat label="Bullets that include a number" value={`${report.quality.bulletsWithNumbers} / ${report.quality.bullets}`} />
+            <Stat label="Skills shown in your experience or projects" value={`${report.quality.skillsShown} / ${report.quality.skillsTotal}`} />
+          </>
+        )}
         <Stat label="Readability problems to fix" value={String(critical)} tone={critical ? "bad" : "good"} />
       </div>
+
+      {!hasJob && (
+        <p className="rounded-xl bg-teal-50 px-4 py-3 text-sm text-teal-900 ring-1 ring-teal-200">
+          Checked your CV on its own. Paste a job post above to also see which of its requirements your CV proves.
+        </p>
+      )}
+
+      {!hasJob && <QualityCard quality={report.quality} />}
 
       {hasJob && (
         <Card title="Requirements and the evidence in your CV" subtitle="Each item is quoted from your CV, so you can verify it yourself.">
@@ -227,6 +244,8 @@ function Results({ data }: { data: ApiResult }) {
           </div>
         </Card>
       )}
+
+      {hasJob && <QualityCard quality={report.quality} />}
 
       <Card title="Readability checks" subtitle="Problems that commonly stop software from reading a CV correctly.">
         {report.risks.length === 0 ? (
@@ -283,6 +302,33 @@ function Results({ data }: { data: ApiResult }) {
         </details>
       </Card>
     </div>
+  );
+}
+
+function QualityCard({ quality }: { quality: QualityReport }) {
+  const order = { improve: 0, note: 1, pass: 2 } as const;
+  const checks = [...quality.checks].sort((a, b) => order[a.status] - order[b.status]);
+  return (
+    <Card title="CV checks" subtitle="Writing checks that need no job post. Each one quotes the lines it is about.">
+      <ul className="divide-y divide-stone-200">
+        {checks.map((c) => (
+          <li key={c.id} className="flex flex-wrap items-start gap-3 py-4 first:pt-0 last:pb-0">
+            <span className={`w-28 shrink-0 rounded-md px-2 py-1 text-center text-xs font-semibold ring-1 ${CHECK_STATUS[c.status].className}`}>
+              {CHECK_STATUS[c.status].label}
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="font-medium">{c.title}</p>
+              <p className="mt-1 text-sm text-stone-600">{c.detail}</p>
+              {c.examples.map((e) => (
+                <blockquote key={e.lineIndex} className="mt-2 border-l-4 border-amber-400 bg-amber-50/60 px-3 py-1.5 text-sm text-stone-800">
+                  &ldquo;{e.text}&rdquo;
+                </blockquote>
+              ))}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </Card>
   );
 }
 
