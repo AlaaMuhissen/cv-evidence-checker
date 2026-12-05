@@ -119,6 +119,18 @@ export function extractDateRanges(lines: CvLine[], today = new Date()): DateRang
   return ranges;
 }
 
+/** Removes the first date range from a line: "Developer | Acme | Jan 2020 - Present" -> "Developer | Acme". */
+export function stripDateRange(text: string): { rest: string; hadRange: boolean } {
+  const re = new RegExp(RANGE_RE.source, "i");
+  if (!re.test(text)) return { rest: text, hadRange: false };
+  const rest = text
+    .replace(re, " ")
+    .replace(/\s+/g, " ")
+    .replace(/^[\s|,\-\u2013\u2014\u00B7]+|[\s|,\-\u2013\u2014\u00B7(]+$/g, "")
+    .trim();
+  return { rest, hadRange: true };
+}
+
 /** Sum of months across ranges after merging overlaps (two parallel jobs are not double counted). */
 export function mergedMonths(ranges: DateRange[]): number {
   const spans = ranges

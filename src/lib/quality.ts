@@ -1,5 +1,5 @@
 import type { ParsedCv, QualityCheck, QualityReport, SectionName } from "./types";
-import { contentLines } from "./cv";
+import { contentLines, stripDateRange } from "./cv";
 import { findSkills } from "./skills";
 
 /**
@@ -52,6 +52,10 @@ export function checkQuality(cv: ParsedCv): QualityReport {
         : { id: "listed-only-skills", status: "pass", title: "Every listed skill is shown in your experience or projects", detail: "Each skill you list also appears in a bullet that shows where you used it.", examples: [] },
     );
   }
+
+  // 1b. Role lines: title and company in one consistent, predictable format
+  const roleCheck = checkRoleLines(cv);
+  if (roleCheck) checks.push(roleCheck);
 
   if (bullets.length === 0) {
     checks.push({
@@ -169,5 +173,82 @@ export function checkQuality(cv: ParsedCv): QualityReport {
     skillsShown: cv.skills.length - listedOnlySkills.length,
     listedOnlySkills,
     checks,
+  };
+}
+
+type Separator = "|" | "at" | "," | "-" | "none";
+
+export interface RoleLine {
+  lineIndex: number;
+  text: string;
+  separator: Separator;
+  parts: string[];
+}
+
+/** Experience lines that carry a date range and some text besides the dates (title, company). */
+export function roleLines(cv: ParsedCv): RoleLine[] {
+  const out: RoleLine[] = [];
+  for (const l of cv.lines) {
+    if (l.section !== "experience") continue;
+    const { rest, hadRange } = stripDateRange(l.text);
+    if (!hadRange || rest.split(/\s+/).length < 2 || /^[\u2022*-]/.test(l.text)) continue;
+    let separator: Separator = "none";
+    let parts = [rest];
+    if (rest.includes(" | ")) [separator, parts] = ["|", rest.split(" | ")];
+    else if (/\sat\s/i.test(rest)) [separator, parts] = ["at", rest.split(/\sat\s/i)];
+    else if (rest.includes(", ")) [separator, parts] = [",", rest.split(", ")];
+    else if (/\s[-\u2013\u2014]\s/.test(rest)) [separator, parts] = ["-", rest.split(/\s[-\u2013\u2014]\s/)];
+    out.push({ lineIndex: l.index, text: l.text, separator, parts: parts.map((p) => p.trim()).filter(Boolean) });
+  }
+  return out;
+}
+
+/**
+ * Parsers fill "job title" and "company" from each role line. In a test with a real Lever form,
+ * "Current company" stayed empty for a CV whose latest role had no company name and whose next
+ * role put the company after two commas. This check flags those patterns.
+ */
+export function checkRoleLines(cv: ParsedCv): QualityCheck | null {
+  const roles = roleLines(cv);
+  if (roles.length === 0) return null;
+
+  const noCompany = roles.filter((r) => r.separator === "none" || r.parts.length < 2);
+  const ambiguous = roles.filter((r) => r.separator === "," && r.parts.length > 2);
+  const separators = new Set(roles.filter((r) => r.parts.length >= 2).map((r) => r.separator));
+  const inconsistent = separators.size > 1;
+
+  if (!noCompany.length && !ambiguous.length && !inconsistent) {
+    return {
+      id: "role-lines",
+      status: "pass",
+      title: "Role lines name the title and company in one format",
+      detail: "Every role line has a job title and a company, written the same way, so parsers can fill both fields.",
+      examples: [],
+    };
+  }
+
+  const problems: string[] = [];
+  if (noCompany.length) {
+    problems.push(
+      `${noCompany.length} role line${noCompany.length > 1 ? "s have" : " has"} no company name${
+        noCompany.some((r) => r === roles[0]) ? ", including the first role listed, which parsers may use to fill \"current company\"" : ""
+      }. For freelance work, write "Self-employed" or "Freelance" as the company.`,
+    );
+  }
+  if (ambiguous.length) {
+    problems.push(`${ambiguous.length} role line${ambiguous.length > 1 ? "s split" : " splits"} into three or more parts with commas, so a parser cannot tell which part is the company.`);
+  }
+  if (inconsistent) {
+    const names: Record<Separator, string> = { "|": '"|"', at: '"at"', ",": "commas", "-": "dashes", none: "nothing" };
+    problems.push(`Role lines use different separators (${[...separators].map((s) => names[s]).join(", ")}). Pick one.`);
+  }
+
+  const flagged = [...new Set([...noCompany, ...ambiguous, ...(inconsistent ? roles : [])])].sort((a, b) => a.lineIndex - b.lineIndex);
+  return {
+    id: "role-lines",
+    status: "improve",
+    title: "Role lines are hard for parsers to split into title and company",
+    detail: `${problems.join(" ")} A format parsers read reliably: "Job Title | Company | Jan 2024 - Present" on every role.`,
+    examples: flagged.slice(0, 3).map((r) => ({ lineIndex: r.lineIndex, text: r.text })),
   };
 }

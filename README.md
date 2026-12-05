@@ -7,7 +7,7 @@ Most "ATS checkers" give you a single score and imply it predicts what Workday o
 **With just your CV** you get a "checks passed" count (for example 10 / 13), a "what to fix first" list, and:
 
 1. **Can software read your CV?** It shows the exact text and fields a parser extracts and flags known problems: image-only PDFs, unreadable fonts, missing contact details, non-standard headings, dates it cannot read, and profile links hidden behind words like "LinkedIn" (text parsers keep the word and lose the address).
-2. **CV checks.** Skills you list but never show in Experience or Projects, bullets without numbers, bullets that start with "Responsible for", repeated opening verbs, very long bullets, "I" and "my", generic phrases like "team player", and missing LinkedIn or GitHub links. Every check quotes the lines it is about.
+2. **CV checks.** Skills you list but never show in Experience or Projects, bullets without numbers, bullets that start with "Responsible for", repeated opening verbs, very long bullets, "I" and "my", generic phrases like "team player", missing LinkedIn or GitHub links, and role lines that a parser cannot split into job title and company (no company name, ambiguous commas, mixed formats). Every check quotes the lines it is about.
 
 **Add a job post to also see:**
 
@@ -19,6 +19,10 @@ Most "ATS checkers" give you a single score and imply it predicts what Workday o
 ## What it does not do
 
 It cannot see an employer's screening questions, settings or recruiter decisions, and it does not predict interviews. Real ATS ranking features are optional, configured per employer, and their formulas are not public. [docs/METHODOLOGY.md](docs/METHODOLOGY.md) explains what is publicly documented about Workday, Greenhouse, Lever, Taleo and open-source parsers, and which methods this project uses.
+
+## Checked against a real ATS
+
+A real CV was uploaded to a live Lever application form (not submitted) to compare Lever's own parser with this tool. Lever filled name, email, phone and GitHub, and left **LinkedIn** and **current company** empty. This tool had flagged the LinkedIn address as hidden inside a hyperlink; the role-line check was added after this test to catch the current-company cause. One CV on one system is an anecdote, not a benchmark, but it is the kind of evidence this project prefers over guesses.
 
 ## Results on the benchmark
 
