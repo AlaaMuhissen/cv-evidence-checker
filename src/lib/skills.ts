@@ -65,7 +65,7 @@ export const SKILLS: SkillDef[] = [
   { name: "gRPC", aliases: ["grpc"], category: "backend" },
   { name: "WebSockets", aliases: ["websocket", "websockets", "socket.io"], category: "backend" },
   { name: "Microservices", aliases: ["microservices", "microservice", "micro-services"], category: "backend" },
-  { name: "Authentication", aliases: ["oauth", "oauth2", "jwt", "authentication", "sso"], category: "backend" },
+  { name: "Authentication", aliases: ["oauth", "oauth2", "jwt", "authentication", "sso", "clerk", "clerk auth", "firebase auth", "auth0", "role-based access", "rbac"], category: "backend" },
 
   // Data
   { name: "PostgreSQL", aliases: ["postgresql", "postgres"], category: "data" },
@@ -100,7 +100,7 @@ export const SKILLS: SkillDef[] = [
   { name: "End-to-end testing", aliases: ["e2e", "end-to-end testing", "end-to-end tests", "cypress", "playwright", "selenium"], category: "testing" },
 
   // Tools and practices
-  { name: "Git", aliases: ["git", "github", "gitlab", "bitbucket", "version control"], category: "tools" },
+  { name: "Git", aliases: ["git", "github", "gitlab", "bitbucket", "version control", "pull requests", "pull request", "feature branches"], category: "tools" },
   { name: "Agile", aliases: ["agile", "scrum", "kanban"], category: "practice" },
   { name: "Jira", aliases: ["jira"], category: "tools" },
   { name: "Figma", aliases: ["figma"], category: "tools" },

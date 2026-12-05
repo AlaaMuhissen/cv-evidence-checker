@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import type { Evidence, EvidenceStatus, QualityCheck, QualityReport, Report, Requirement, Risk } from "@/lib/types";
+import type { Evidence, EvidenceStatus, QualityCheck, QualityReport, Report, Requirement, Risk, Summary } from "@/lib/types";
 
 const SAMPLE_JOB = `Requirements
 - 3+ years of experience as a full-stack developer
@@ -200,6 +200,12 @@ function Results({ data }: { data: ApiResult }) {
   return (
     <div id="results" className="mt-10 space-y-8">
       <div className="grid gap-4 sm:grid-cols-3">
+        <Stat
+          label="CV checks passed"
+          value={`${report.summary.passed} / ${report.summary.total}`}
+          tone={report.summary.passed === report.summary.total ? "good" : undefined}
+          note="Our own checks, listed below. Not a prediction of any company's ATS."
+        />
         {hasJob ? (
           <>
             <Stat label="Required items your CV shows" value={`${report.coverage.required.withEvidence} / ${report.coverage.required.total}`} />
@@ -211,8 +217,9 @@ function Results({ data }: { data: ApiResult }) {
             <Stat label="Skills shown in your experience or projects" value={`${report.quality.skillsShown} / ${report.quality.skillsTotal}`} />
           </>
         )}
-        <Stat label="Readability problems to fix" value={String(critical)} tone={critical ? "bad" : "good"} />
       </div>
+
+      <FixFirst summary={report.summary} />
 
       {!hasJob && (
         <p className="rounded-xl bg-teal-50 px-4 py-3 text-sm text-teal-900 ring-1 ring-teal-200">
@@ -271,8 +278,8 @@ function Results({ data }: { data: ApiResult }) {
         <dl className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2 lg:grid-cols-3">
           <Field label="Email" value={report.cv.contact.email} />
           <Field label="Phone" value={report.cv.contact.phone} />
-          <Field label="LinkedIn" value={report.cv.contact.linkedin} />
-          <Field label="GitHub" value={report.cv.contact.github} />
+          <Field label="LinkedIn" value={report.cv.contact.linkedin} hint={report.cv.contact.linkedin && !report.cv.contact.linkedinVisible ? "Only inside a hyperlink" : undefined} />
+          <Field label="GitHub" value={report.cv.contact.github} hint={report.cv.contact.github && !report.cv.contact.githubVisible ? "Only inside a hyperlink" : undefined} />
           <Field label="Experience from dates" value={months(report.cv.experienceMonths)} />
           <Field label="Sections recognized" value={report.cv.sectionsFound.join(", ") || null} />
         </dl>
@@ -302,6 +309,37 @@ function Results({ data }: { data: ApiResult }) {
         </details>
       </Card>
     </div>
+  );
+}
+
+function FixFirst({ summary }: { summary: Summary }) {
+  return (
+    <Card title={summary.fixFirst.length ? "What to fix first" : "Nothing urgent to fix"} subtitle="Most important first. Details for each are further down.">
+      {summary.fixFirst.length > 0 && (
+        <ol className="space-y-3">
+          {summary.fixFirst.map((f, i) => (
+            <li key={f.title} className="flex gap-3">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal-700 text-xs font-semibold text-white">{i + 1}</span>
+              <div>
+                <p className="font-medium">{f.title}</p>
+                <p className="text-sm text-stone-600">{f.detail}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      )}
+      <details className="mt-5">
+        <summary className="cursor-pointer text-sm font-semibold text-teal-700">See all {summary.total} checks</summary>
+        <ul className="mt-3 grid gap-x-6 gap-y-1.5 text-sm sm:grid-cols-2">
+          {summary.items.map((i) => (
+            <li key={i.title} className="flex gap-2">
+              <span className={i.passed ? "text-emerald-700" : "text-rose-700"}>{i.passed ? "\u2713" : "\u2717"}</span>
+              <span>{i.title}</span>
+            </li>
+          ))}
+        </ul>
+      </details>
+    </Card>
   );
 }
 
@@ -373,21 +411,23 @@ function Card({ title, subtitle, children }: { title: string; subtitle?: string;
   );
 }
 
-function Stat({ label, value, tone }: { label: string; value: string; tone?: "good" | "bad" }) {
+function Stat({ label, value, tone, note }: { label: string; value: string; tone?: "good" | "bad"; note?: string }) {
   const color = tone === "bad" ? "text-rose-700" : tone === "good" ? "text-emerald-700" : "text-stone-900";
   return (
     <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
       <p className="text-sm text-stone-500">{label}</p>
       <p className={`mt-2 text-3xl font-semibold ${color}`}>{value}</p>
+      {note && <p className="mt-2 text-xs text-stone-500">{note}</p>}
     </div>
   );
 }
 
-function Field({ label, value }: { label: string; value: string | null }) {
+function Field({ label, value, hint }: { label: string; value: string | null; hint?: string }) {
   return (
     <div>
       <dt className="text-stone-500">{label}</dt>
       <dd className={value ? "font-medium break-words" : "font-medium text-rose-700"}>{value ?? "Not found"}</dd>
+      {hint && <dd className="text-xs font-medium text-amber-700">{hint}</dd>}
     </div>
   );
 }

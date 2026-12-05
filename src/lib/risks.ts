@@ -5,7 +5,7 @@ import type { Extraction } from "./extract";
 export function findRisks(cv: ParsedCv, extraction: Pick<Extraction, "kind" | "pageCount" | "unmappedChars">): Risk[] {
   const risks: Risk[] = [];
 
-  if (cv.wordCount < 50) {
+  if (cv.wordCount < 20) {
     risks.push({
       id: "no-text",
       severity: "critical",
@@ -32,6 +32,32 @@ export function findRisks(cv: ParsedCv, extraction: Pick<Extraction, "kind" | "p
   }
   if (!cv.contact.phone) {
     risks.push({ id: "no-phone", severity: "warning", title: "No phone number found", detail: "Write your phone number as plain text, for example +972 50 123 4567." });
+  }
+
+  if (cv.contact.linkedin && !cv.contact.linkedinVisible) {
+    risks.push({
+      id: "linkedin-hidden",
+      severity: "warning",
+      title: "Your LinkedIn address is only inside a hyperlink",
+      detail: `The CV shows a word like "LinkedIn", but the address itself is hidden in the link. Parsers that read text store only the word, and printed or pasted copies lose the link. Write the address as text: ${cv.contact.linkedin.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}`,
+    });
+  }
+  if (cv.contact.github && !cv.contact.githubVisible) {
+    risks.push({
+      id: "github-hidden",
+      severity: "warning",
+      title: "Your GitHub address is only inside a hyperlink",
+      detail: `Write it as visible text: ${cv.contact.github.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}`,
+    });
+  }
+  const otherHidden = cv.hiddenLinks.filter((l) => l !== cv.contact.linkedin && l !== cv.contact.github);
+  if (otherHidden.length) {
+    risks.push({
+      id: "hidden-links",
+      severity: "info",
+      title: `${otherHidden.length} other link${otherHidden.length > 1 ? "s are" : " is"} only clickable, not visible`,
+      detail: "Words like \"Live\", \"Code\" or \"Portfolio\" work for someone clicking the PDF, but a text parser keeps only the word. Make sure your portfolio address appears as text at least once.",
+    });
   }
 
   const core: [string, string][] = [

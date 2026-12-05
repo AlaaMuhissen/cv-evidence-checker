@@ -34,6 +34,9 @@ export interface Contact {
   linkedin: string | null;
   github: string | null;
   websites: string[];
+  /** False when the address exists only inside a hyperlink, not as visible text */
+  linkedinVisible: boolean;
+  githubVisible: boolean;
 }
 
 export interface DateRange {
@@ -54,6 +57,8 @@ export interface ParsedCv {
   /** Total months of experience from Experience-section date ranges, overlaps merged */
   experienceMonths: number | null;
   wordCount: number;
+  /** Hyperlink addresses in the file that do not appear as visible text */
+  hiddenLinks: string[];
 }
 
 export type Priority = "required" | "preferred";
@@ -107,7 +112,21 @@ export interface QualityReport {
   checks: QualityCheck[];
 }
 
+export interface ScoreItem {
+  title: string;
+  passed: boolean;
+}
+
+export interface Summary {
+  passed: number;
+  total: number;
+  items: ScoreItem[];
+  /** The most important things to change, in order */
+  fixFirst: { title: string; detail: string }[];
+}
+
 export interface Report {
+  summary: Summary;
   cv: ParsedCv;
   quality: QualityReport;
   requirements: Requirement[];

@@ -4,6 +4,7 @@ import { parseJobPost } from "./jobPost";
 import { matchRequirement } from "./match";
 import { findRisks } from "./risks";
 import { checkQuality } from "./quality";
+import { summarize } from "./summary";
 import { findSkills } from "./skills";
 import { refineWithLlm, type LlmConfig } from "./llm";
 import type { Extraction } from "./extract";
@@ -27,11 +28,11 @@ export function coverage(requirements: Requirement[], evidence: Evidence[]): Cov
 }
 
 export async function analyze(
-  extraction: Pick<Extraction, "text" | "boldLines" | "kind" | "pageCount" | "unmappedChars">,
+  extraction: Pick<Extraction, "text" | "boldLines" | "kind" | "pageCount" | "unmappedChars"> & { links?: string[] },
   jobText: string,
   options: AnalyzeOptions = {},
 ): Promise<Report> {
-  const cv = parseCv(extraction.text, extraction.boldLines, options.today);
+  const cv = parseCv(extraction.text, extraction.boldLines, options.today, extraction.links ?? []);
   const requirements = jobText.trim() ? parseJobPost(jobText) : [];
   let evidence = requirements.map((r) => matchRequirement(r, cv, jobText));
 
@@ -48,13 +49,17 @@ export async function analyze(
   const jobSkills = findSkills(jobText);
   const missingKeywords = jobSkills.filter((s) => !cv.skills.includes(s));
 
+  const quality = checkQuality(cv);
+  const risks = findRisks(cv, extraction);
+
   return {
+    summary: summarize(cv, risks, quality),
     cv,
-    quality: checkQuality(cv),
+    quality,
     requirements,
     evidence,
     coverage: coverage(requirements, evidence),
-    risks: findRisks(cv, extraction),
+    risks,
     missingKeywords,
     llmUsed,
   };

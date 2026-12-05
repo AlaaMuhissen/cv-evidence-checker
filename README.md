@@ -2,11 +2,11 @@
 
 See what software reads from your CV, and which job requirements your CV actually proves.
 
-Most "ATS checkers" give you a single score and imply it predicts what Workday or Greenhouse will do. No public evidence supports that, so this tool does not give one. It checks what can be checked.
+Most "ATS checkers" give you a single score and imply it predicts what Workday or Greenhouse will do. No public evidence supports that, so this tool does not give one. The "checks passed" number counts this tool's own named checks; it is not a prediction of any employer's system.
 
-**With just your CV:**
+**With just your CV** you get a "checks passed" count (for example 10 / 13), a "what to fix first" list, and:
 
-1. **Can software read your CV?** It shows the exact text and fields a parser extracts and flags known problems: image-only PDFs, unreadable fonts, missing contact details, non-standard headings, dates it cannot read.
+1. **Can software read your CV?** It shows the exact text and fields a parser extracts and flags known problems: image-only PDFs, unreadable fonts, missing contact details, non-standard headings, dates it cannot read, and profile links hidden behind words like "LinkedIn" (text parsers keep the word and lose the address).
 2. **CV checks.** Skills you list but never show in Experience or Projects, bullets without numbers, bullets that start with "Responsible for", repeated opening verbs, very long bullets, "I" and "my", generic phrases like "team player", and missing LinkedIn or GitHub links. Every check quotes the lines it is about.
 
 **Add a job post to also see:**
@@ -28,7 +28,7 @@ Measured with `npm run bench` on 48 generated CVs with known content (6 people x
 | --- | --- |
 | Contact fields extracted exactly (text files) | 100% |
 | Standard sections recognized | 100% with standard headings, **0%** with creative headings like "Where I've Worked" |
-| Bullet lines extracted as one whole line | 94.6% (lowest: two-column sidebar layout, 87.5%) |
+| Bullet lines extracted as one whole line | 98.2% (lowest: two-column sidebar layout, 91.7%) |
 | Experience months calculated exactly | 100% with standard headings |
 | Image-only PDFs flagged as unreadable | 6/6 |
 | Job requirements found / labeled correctly | 38/38 found, 37/38 required-vs-preferred correct |

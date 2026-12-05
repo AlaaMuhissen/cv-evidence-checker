@@ -10,6 +10,8 @@
  * because most PDF producers write each column in reading order.
  */
 
+import { headingSection } from "../cv";
+
 export interface PdfLine {
   text: string;
   page: number;
@@ -21,6 +23,8 @@ export interface PdfExtraction {
   pageCount: number;
   /** Characters pdf.js could not map to Unicode (font encoding problems) */
   unmappedChars: number;
+  /** Hyperlink targets in the file (link annotations), in page order */
+  links: string[];
 }
 
 interface Item {
@@ -45,12 +49,15 @@ export async function extractPdf(data: Uint8Array): Promise<PdfExtraction> {
     // pdf.js may detach the buffer it is given, so pass a copy.
     data: data.slice(),
     disableFontFace: true,
+    // Needed so font objects keep their names ("Arial-BoldMT"), which is how bold text is detected.
+    fontExtraProperties: true,
     useSystemFonts: false,
     verbosity: 0,
   });
   const doc = await task.promise;
 
   const lines: PdfLine[] = [];
+  const links: string[] = [];
   let unmappedChars = 0;
 
   for (let p = 1; p <= doc.numPages; p++) {
@@ -58,6 +65,9 @@ export async function extractPdf(data: Uint8Array): Promise<PdfExtraction> {
     // Loading the operator list makes font objects available, so we can read real font names.
     await page.getOperatorList();
     const content = await page.getTextContent();
+    for (const a of (await page.getAnnotations()) as { subtype?: string; url?: string }[]) {
+      if (a.subtype === "Link" && a.url && !links.includes(a.url)) links.push(a.url);
+    }
 
     const boldCache = new Map<string, boolean>();
     const isBold = (fontName: string): boolean => {
@@ -65,7 +75,7 @@ export async function extractPdf(data: Uint8Array): Promise<PdfExtraction> {
       let bold = false;
       try {
         const font = page.commonObjs.get(fontName) as { name?: string; bold?: boolean } | undefined;
-        bold = Boolean(font?.bold) || /bold|black|heavy|semibold/i.test(font?.name ?? "");
+        bold = Boolean(font?.bold) || /bold|black|heavy|semibold|demi/i.test(font?.name ?? "");
       } catch {
         bold = false;
       }
@@ -118,23 +128,34 @@ export async function extractPdf(data: Uint8Array): Promise<PdfExtraction> {
 
   const pageCount = doc.numPages;
   await task.destroy();
-  return { lines: mergeWrappedLines(lines), pageCount, unmappedChars };
+  return { lines: mergeWrappedLines(lines), pageCount, unmappedChars, links };
 }
 
+const BULLET_START = /^[\u2022\u25AA\u25CF\u2023\u25E6\u2219\u00B7*-]\s/;
+const HAS_DATE_RANGE = /(19|20)\d{2}\s*(?:-|\u2013|\u2014|to)\s*(?:[a-z]+\.?\s*|\d{1,2}[/.])?((19|20)\d{2}|present|current|now)/i;
+const CONTACT_LIKE = /^[\w.+-]+@|^(https?:|www\.|[a-z0-9-]+\.(com|io|dev|me|net|org|app)\b)/i;
+
 /**
- * A long bullet wraps onto a second visual line. If a line starts with a lowercase letter,
- * it almost always continues the previous line, so join them to keep sentences whole.
+ * A long line wraps onto a second visual line. Two cases are rejoined:
+ * 1. The next line starts with a lowercase letter or "(" (it continues a sentence).
+ * 2. The previous line is a bullet that has not ended with a full stop, and the next line
+ *    is not a new bullet, a heading-like bold line, or a line with dates (a new role).
  */
 export function mergeWrappedLines(lines: PdfLine[]): PdfLine[] {
   const out: PdfLine[] = [];
   for (const l of lines) {
     const prev = out[out.length - 1];
-    const looksLikeContact = /^[\w.+-]+@|^(https?:|www\.|[a-z0-9-]+\.(com|io|dev|me|net|org|app)\b)/i.test(l.text);
-    if (prev && prev.page === l.page && /^[a-z(]/.test(l.text) && !/[:.]$/.test(prev.text) && !l.bold && !looksLikeContact) {
-      prev.text = `${prev.text} ${l.text}`;
-    } else {
-      out.push({ ...l });
-    }
+    const samePage = prev && prev.page === l.page;
+    const continues =
+      samePage &&
+      !l.bold &&
+      headingSection(l.text) === null &&
+      !CONTACT_LIKE.test(l.text) &&
+      !BULLET_START.test(l.text) &&
+      ((/^[a-z(]/.test(l.text) && !/[:.]$/.test(prev.text)) ||
+        (BULLET_START.test(prev.text) && !/[.!?:]$/.test(prev.text) && !HAS_DATE_RANGE.test(l.text)));
+    if (continues) prev.text = `${prev.text} ${l.text}`;
+    else out.push({ ...l });
   }
   return out;
 }

@@ -10,6 +10,8 @@ export interface Extraction {
   boldLines: Set<string>;
   pageCount: number | null;
   unmappedChars: number;
+  /** Hyperlink targets found in the file */
+  links: string[];
 }
 
 export function detectKind(bytes: Uint8Array, fileName = ""): FileKind | null {
@@ -33,15 +35,19 @@ export async function extractText(bytes: Uint8Array, fileName = ""): Promise<Ext
       boldLines,
       pageCount: pdf.pageCount,
       unmappedChars: pdf.unmappedChars,
+      links: pdf.links,
     };
   }
   if (kind === "docx") {
     const mammoth = await import("mammoth");
-    const result = await mammoth.extractRawText({ buffer: Buffer.from(bytes) });
-    return { kind, text: normalize(result.value), boldLines: new Set(), pageCount: null, unmappedChars: 0 };
+    const buffer = Buffer.from(bytes);
+    const result = await mammoth.extractRawText({ buffer });
+    const html = await mammoth.convertToHtml({ buffer });
+    const links = [...new Set([...html.value.matchAll(/href="([^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, "&")))];
+    return { kind, text: normalize(result.value), boldLines: new Set(), pageCount: null, unmappedChars: 0, links };
   }
   if (kind === "text") {
-    return { kind, text: normalize(new TextDecoder().decode(bytes)), boldLines: new Set(), pageCount: null, unmappedChars: 0 };
+    return { kind, text: normalize(new TextDecoder().decode(bytes)), boldLines: new Set(), pageCount: null, unmappedChars: 0, links: [] };
   }
   throw new Error("Unsupported file. Upload a PDF or DOCX.");
 }

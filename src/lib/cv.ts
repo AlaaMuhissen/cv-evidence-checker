@@ -53,7 +53,15 @@ export function extractContact(text: string): Contact {
   const websites = (text.match(/(?:https?:\/\/)?(?:www\.)?[a-z0-9-]+\.(?:dev|io|app|me|com|net|org|vercel\.app)(?:\/[^\s,]*)?/gi) ?? []).filter(
     (u) => !/linkedin\.com|github\.com|@/.test(u) && !(email && email.includes(u)),
   );
-  return { email, phone: phone?.trim() ?? null, linkedin, github, websites: [...new Set(websites)].slice(0, 5) };
+  return {
+    email,
+    phone: phone?.trim() ?? null,
+    linkedin,
+    github,
+    websites: [...new Set(websites)].slice(0, 5),
+    linkedinVisible: linkedin !== null,
+    githubVisible: github !== null,
+  };
 }
 
 const MONTHS: Record<string, number> = {
@@ -130,7 +138,9 @@ export function mergedMonths(ranges: DateRange[]): number {
   return total;
 }
 
-export function parseCv(rawText: string, boldLines: Set<string> = new Set(), today = new Date()): ParsedCv {
+const bareUrl = (u: string) => u.toLowerCase().replace(/^mailto:/, "").replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/$/, "");
+
+export function parseCv(rawText: string, boldLines: Set<string> = new Set(), today = new Date(), links: string[] = []): ParsedCv {
   const text = normalize(rawText);
   const lines: CvLine[] = [];
   const sectionsFound: SectionName[] = [];
@@ -150,11 +160,19 @@ export function parseCv(rawText: string, boldLines: Set<string> = new Set(), tod
   const experienceRanges = dateRanges.filter((r) => lines[r.lineIndex]?.section === "experience");
   const experienceMonths = experienceRanges.length ? mergedMonths(experienceRanges) : null;
 
+  const contact = extractContact(text);
+  // A profile link that exists only inside a hyperlink (the CV shows the word "LinkedIn").
+  if (!contact.linkedin) contact.linkedin = links.find((l) => /linkedin\.com\/in\//i.test(l)) ?? null;
+  if (!contact.github) contact.github = links.find((l) => /github\.com\/[^/]+\/?$/i.test(l)) ?? null;
+  const visible = text.toLowerCase();
+  const hiddenLinks = links.filter((l) => !l.startsWith("mailto:") && !visible.includes(bareUrl(l)));
+
   return {
     text,
     lines,
     sectionsFound,
-    contact: extractContact(text),
+    contact,
+    hiddenLinks,
     skills: findSkills(text),
     dateRanges,
     experienceMonths,

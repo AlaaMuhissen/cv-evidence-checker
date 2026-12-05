@@ -150,6 +150,7 @@ export function checkQuality(cv: ParsedCv): QualityReport {
   }
 
   // 8. Profile links
+  // Hidden (link-only) profiles are reported under readability, so only flag ones missing entirely.
   if (!cv.contact.linkedin || !cv.contact.github) {
     const missing = [!cv.contact.linkedin && "LinkedIn", !cv.contact.github && "GitHub"].filter(Boolean).join(" and ");
     checks.push({

@@ -10,15 +10,15 @@ Synthetic CVs are cleaner than real ones, so real-world accuracy will be lower.
 
 | Layout (producer) | Contact fields | Sections recognized | Bullet lines intact | Skills recovered | Experience months exact | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| classic (chrome) | 100.0% | 100.0% | 95.8% | 100.0% | 100.0% | 0 extra skills |
-| creative (chrome) | 100.0% | 0.0% | 95.8% | 100.0% | 0.0% | 0 extra skills |
-| header-contact (chrome) | 100.0% | 100.0% | 95.8% | 100.0% | 100.0% | 0 extra skills |
+| classic (chrome) | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 0 extra skills |
+| creative (chrome) | 100.0% | 0.0% | 100.0% | 100.0% | 0.0% | 0 extra skills |
+| header-contact (chrome) | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 0 extra skills |
 | image (chrome) | n/a | n/a | n/a | n/a | n/a | flagged as unreadable in 6/6 |
-| sidebar (chrome) | 100.0% | 100.0% | 87.5% | 100.0% | 100.0% | 0 extra skills |
+| sidebar (chrome) | 100.0% | 100.0% | 91.7% | 100.0% | 100.0% | 0 extra skills |
 | table (chrome) | 100.0% | 100.0% | 95.8% | 100.0% | 100.0% | 0 extra skills |
 | word (docx) | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 0 extra skills |
-| word (libreoffice) | 100.0% | 100.0% | 91.7% | 100.0% | 100.0% | 0 extra skills |
-| **All text files** | **100.0%** | **85.7%** | **94.6%** | **100.0%** | **85.7%** | |
+| word (libreoffice) | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 0 extra skills |
+| **All text files** | **100.0%** | **85.7%** | **98.2%** | **100.0%** | **85.7%** | |
 
 - *Contact fields*: email, phone and LinkedIn extracted exactly.
 - *Sections recognized*: standard sections detected from headings. The "creative" layout uses headings like "Where I've Worked" on purpose, to show what non-standard headings cost.
