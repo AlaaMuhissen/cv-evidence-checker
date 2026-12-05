@@ -18,7 +18,7 @@ describe("checkRoleLines", () => {
     expect(c?.status).toBe("pass");
   });
 
-  it("flags a role with no company, mentioning the first listed role", () => {
+  it("flags a role with no company and says when it is the first role listed", () => {
     const c = checkRoleLines(cv("Freelance Full-Stack Developer Jul 2024 - Present\n- Built things\nDeveloper | Acme | 2020 - 2023"));
     expect(c?.status).toBe("improve");
     expect(c?.detail).toContain("no company name");

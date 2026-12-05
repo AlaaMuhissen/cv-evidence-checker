@@ -204,9 +204,10 @@ export function roleLines(cv: ParsedCv): RoleLine[] {
 }
 
 /**
- * Parsers fill "job title" and "company" from each role line. In a test with a real Lever form,
- * "Current company" stayed empty for a CV whose latest role had no company name and whose next
- * role put the company after two commas. This check flags those patterns.
+ * Parsers fill "job title" and "company" from each role line, so a role line should name both in
+ * one predictable format. Note: in a live Lever test, fixing role lines did NOT make Lever fill
+ * "Current company"; that field's logic is unknown. This check only claims that the format is
+ * easier to split, not that it fixes any specific vendor field.
  */
 export function checkRoleLines(cv: ParsedCv): QualityCheck | null {
   const roles = roleLines(cv);
@@ -231,7 +232,7 @@ export function checkRoleLines(cv: ParsedCv): QualityCheck | null {
   if (noCompany.length) {
     problems.push(
       `${noCompany.length} role line${noCompany.length > 1 ? "s have" : " has"} no company name${
-        noCompany.some((r) => r === roles[0]) ? ", including the first role listed, which parsers may use to fill \"current company\"" : ""
+        noCompany.some((r) => r === roles[0]) ? ", including the first role listed" : ""
       }. For freelance work, write "Self-employed" or "Freelance" as the company.`,
     );
   }

@@ -22,7 +22,12 @@ It cannot see an employer's screening questions, settings or recruiter decisions
 
 ## Checked against a real ATS
 
-A real CV was uploaded to a live Lever application form (not submitted) to compare Lever's own parser with this tool. Lever filled name, email, phone and GitHub, and left **LinkedIn** and **current company** empty. This tool had flagged the LinkedIn address as hidden inside a hyperlink; the role-line check was added after this test to catch the current-company cause. One CV on one system is an anecdote, not a benchmark, but it is the kind of evidence this project prefers over guesses.
+A real CV was uploaded to a live Lever application form (not submitted) to compare Lever's own parser with this tool. Lever filled name, email, phone and GitHub, and left **LinkedIn** and **current company** empty.
+
+- **LinkedIn**: this tool had flagged the address as hidden inside a hyperlink (the CV showed only the word "LinkedIn"). Lever left the field empty, consistent with that finding.
+- **Current company**: the role lines were rewritten to "Title | Company | Dates" and the CV uploaded again. Lever still left the field empty, so the cause is **unknown**. The role-line check is kept because a consistent title and company format is easier for any parser to split, but it does not claim to fix Lever's current-company field.
+
+One CV on one system is an anecdote, not a benchmark.
 
 ## Results on the benchmark
 
